@@ -290,11 +290,12 @@ with right:
 # ---------------------------------------------------------------- records
 section("Records", "records", "Open any record and see exactly why it was kept or removed.")
 a, b, c = st.columns([1, 1, 1.4])
-verdicts = a.multiselect("Decision", ["drop", "review", "keep"], ["drop", "review"])
+verdicts = a.multiselect("Decision", ["keep", "review", "drop"], [],
+                         placeholder="All decisions")
 options = ["All issues"] + sorted(REASONS.get(x, x) for x in counts.index)
 reason = b.selectbox("Issue", options)
 search = c.text_input("Search text")
-view = scored[scored.verdict.isin(verdicts)]
+view = scored[scored.verdict.isin(verdicts)] if verdicts else scored   # nothing picked = show all
 if reason != "All issues":
     code = next(k for k in counts.index if REASONS.get(k, k) == reason)
     view = view[view.reasons.str.split("|").map(lambda r: code in r)]
