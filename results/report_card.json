@@ -1,0 +1,26 @@
+{
+  "before": {
+    "rows": 7300,
+    "characters": 422386,
+    "unique_%": 78.1,
+    "clean_%": 95.3,
+    "relevant_%": 94.2,
+    "non_toxic_%": 98.5,
+    "labels_not_suspect_%": 87.9,
+    "rows_with_pii": 150,
+    "smallest_intent": 29,
+    "largest_intent": 138
+  },
+  "after": {
+    "rows": 4500,
+    "characters": 277128,
+    "unique_%": 100.0,
+    "clean_%": 100.0,
+    "relevant_%": 100.0,
+    "non_toxic_%": 100.0,
+    "labels_not_suspect_%": 100.0,
+    "rows_with_pii": 0,
+    "smallest_intent": 16,
+    "largest_intent": 90
+  }
+}

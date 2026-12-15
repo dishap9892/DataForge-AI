@@ -1,0 +1,41 @@
+id,group,similarity,same_label,removed_text,kept_text
+r03621,r00760,0.8,False,What to do if my card is about to expire?,What do I do if my card is about to expire?
+r06979,r01319,0.745,False,There's a direct debit payment that I don't recognize.,There is a direct debit payment I don't recognize.
+r02233,r02223,0.75,True,Why was there a fee for my cash withdrawal?,Why was there a fee on my cash withdrawal?
+r03531,r02466,0.738,True,"i received my American Express in Apple pay, is there a reason why top up is not working?","I received my American Express in Apple Pay, is there a reason why top up is not functioning properly?"
+r05029,r01615,0.774,True,Can both a Visa and Mastercard be received from you?,Visa and Mastercard can both be received from you?
+r06165,r03428,0.795,True,Do you charge for sending out more cards?,Do you charge for sending more cards?
+r01439,r00813,0.714,True,Can you tell me what I need to do for the identity check process?,Can you tell me what i need for the identity check?
+r04133,r01945,0.844,True,What fiat currencies do you support?,What currencies do you support?
+r07188,r01848,0.921,True,I want to open an account for my child.,I want to open an account for my children
+r04075,r01845,0.6,True,What is the reason for the extra fee on my statement?,What i the extra fee on my statement?
+r05269,r02495,0.84,True,Did you revert my top up?,Why did you revert my top up?
+r00398,r00316,0.778,True,I keep checking my statements but nothing shows up! I requested a refund a long time ago but seems it's not reaching my account for some reason. Can you please help me get the money back from the seller for me,I keep checking my statements but no progress.I requested a refund but seems it's not reaching my account for some reason. Can you please help me get the money back from the seller for me
+r06109,r01440,0.844,False,Help! I need to cancel a transaction.,I need to cancel a transaction.
+r04902,r03797,0.708,True,Why am I not able to get cash from the ATM?,"Hi, Why was I not able to get cash from the ATM?"
+r04542,r02703,0.722,True,why do i have to verify top up?,Why do i have to verify my top-up card?
+r03590,r01337,0.763,True,Am I able to do a SWIFT transfer?,Am I able to do a SWIFT transfer with you?
+r02648,r02448,1.0,True,Can I top-up any amount?,Can I top up any amount?
+r03947,r00906,0.756,True,What's the process for topping up my card?,"Hi, What's the process for topping up by card?"
+r03485,r00128,0.745,True,Is there a tracking number for the card you sent me?,Is there a tracking number for the card?
+r02698,r01030,0.833,True,"To deliver to the US, how long will it take?",How long will it take to deliver to the US?
+r02578,r01111,0.848,False,Can you deliver the PIN separately?,Do you deliver the PIN separately?
+r04776,r01818,0.758,True,My card doesn't seem to work anymore,My card doesn't seem to work.
+r06686,r05485,0.722,False,Why is my identity not being verified?,Why is my identity not verified?
+r04527,r03110,0.808,True,My card is due to expire soon.,My card is due to expire
+r03398,r00681,0.762,True,"Help, I was charged twice!",I was charged twice.
+r06870,r01122,0.783,True,I require verification for my source of funds.,I require verification of my source of funds.
+r02663,r00241,0.7,True,How does the exchange rate work on this app?,How does the exchange rate work?
+r04263,r02117,0.722,True,I do not see the card PIN anywhere?,I cannot see the card PIN anywhere?
+r05038,r04486,0.689,True,Why hasn't my transaction been completed?,Why hasn't my transaction completed please
+r04471,r01154,0.86,True,Do I need to pay extra for exchanging currencies?,would I need to pay extra for exchanging currencies?
+r06340,r00289,0.769,True,I want to transfer some money from my other bank account into this one.,I am looking to transfer some money from my other bank account into this one.
+r06571,r02108,0.757,True,I do not recognise the card payment.,I do not recognise this card payment.
+r06656,r06607,0.824,True,Why didn't I receive the right amount of cash?,Why didn't I receive the right amount of cash at the ATM?
+r06288,r00330,0.686,True,"I got my American Express in Apple Pay, why is top up not working in my country?","I got my Amerian Express in Apple Pay, why is top up not working on my device?"
+r03226,r01574,0.7,True,I was trying to top-up and my credit card was declined. Can you tell me why?,Can you tell me why my credit card was declined while trying to top-up?
+r02475,r01642,0.657,True,"How much time do transfers take? I sent money to a friend who needs it fast. It's been hours, and the money has not gone through.",How long do transfers take? I sent money to a friend who needs it urgently. It's been hours and has not gone through.
+r05727,r02223,0.767,True,Why was there a fee with my cash withdrawal?,Why was there a fee on my cash withdrawal?
+r05163,r01629,0.78,True,Why do you guys need to verify my identity?,Why do you need to verify my identity?
+r03538,r01217,0.595,True,Will I get a Visa card or Mastercard?,Can I get a Visa or Mastercard?
+r05600,r04180,0.967,True,Do you accept cheques for top-up?,Do you accept cheques for top ups?

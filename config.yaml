@@ -1,0 +1,12 @@
+# Every setting lives here, so you can change it without touching the code.
+seed: 42
+model: all-MiniLM-L6-v2
+
+# Step 5 thresholds (starting values, tuned later)
+min_words: 3
+max_chars: 512
+min_letter_share: 0.5
+non_english_drop: 0.80
+non_english_unsure: 0.50
+toxic_drop: 0.80
+toxic_unsure: 0.50

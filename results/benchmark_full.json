@@ -1,0 +1,60 @@
+{
+  "runs": {
+    "A_base": {
+      "rows": 5000,
+      "accuracy": 0.9166,
+      "macro_f1": 0.9165
+    },
+    "B_raw": {
+      "rows": 7263,
+      "accuracy": 0.8961,
+      "macro_f1": 0.8961
+    },
+    "C_curated": {
+      "rows": 4500,
+      "accuracy": 0.9078,
+      "macro_f1": 0.9079
+    },
+    "D_random": {
+      "rows": 4500.0,
+      "accuracy": 0.8866,
+      "macro_f1": 0.8869
+    }
+  },
+  "ablation": {
+    "duplicates": {
+      "rows": 6103,
+      "accuracy": 0.9081,
+      "macro_f1": 0.9083
+    },
+    "labels": {
+      "rows": 4924,
+      "accuracy": 0.8997,
+      "macro_f1": 0.8996
+    },
+    "relevance": {
+      "rows": 4595,
+      "accuracy": 0.9101,
+      "macro_f1": 0.9102
+    },
+    "language": {
+      "rows": 4501,
+      "accuracy": 0.9078,
+      "macro_f1": 0.9079
+    },
+    "toxicity": {
+      "rows": 4517,
+      "accuracy": 0.9084,
+      "macro_f1": 0.9086
+    },
+    "quality rules": {
+      "rows": 4500,
+      "accuracy": 0.9078,
+      "macro_f1": 0.9079
+    }
+  },
+  "gain": 0.0118,
+  "ci_low": 0.0056,
+  "ci_high": 0.0187,
+  "recovery": 0.578
+}

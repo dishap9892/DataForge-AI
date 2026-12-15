@@ -1,0 +1,12 @@
+{
+  "A_unpolluted_base": {
+    "rows": 5000,
+    "accuracy": 0.9166,
+    "macro_f1": 0.9165
+  },
+  "B_raw": {
+    "rows": 7263,
+    "accuracy": 0.8951,
+    "macro_f1": 0.8952
+  }
+}

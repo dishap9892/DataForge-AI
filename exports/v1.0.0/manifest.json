@@ -1,0 +1,21 @@
+{
+  "version": "v1.0.0",
+  "date": "2026-12-15",
+  "settings": {
+    "seed": 42,
+    "model": "all-MiniLM-L6-v2",
+    "min_words": 3,
+    "max_chars": 512,
+    "min_letter_share": 0.5,
+    "non_english_drop": 0.8,
+    "non_english_unsure": 0.5,
+    "toxic_drop": 0.8,
+    "toxic_unsure": 0.5
+  },
+  "curated_rows": 4500,
+  "rejected_or_review_rows": 2800,
+  "sha256": {
+    "curated.jsonl": "e6d73d01bec668ceaa19583ff0806244b6dee57feaad0a59671e961f2a1626a0",
+    "rejected.jsonl": "d9576c57a6ffd5247197b4bdc5d9c38b5c7898a949b318158bee24cc73f48334"
+  }
+}

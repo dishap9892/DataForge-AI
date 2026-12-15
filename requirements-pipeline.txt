@@ -1,0 +1,8 @@
+pandas
+scikit-learn
+sentence-transformers
+transformers
+datasketch
+lingua-language-detector
+pyyaml
+pytest
