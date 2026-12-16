@@ -1,0 +1,27 @@
+{
+  "version": "v1.1.0",
+  "date": "2026-12-16",
+  "policy": "Lenient: also keep records held for human review",
+  "included_decisions": [
+    "keep",
+    "review"
+  ],
+  "settings": {
+    "seed": 42,
+    "model": "all-MiniLM-L6-v2",
+    "min_words": 3,
+    "max_chars": 512,
+    "min_letter_share": 0.5,
+    "non_english_drop": 0.8,
+    "non_english_unsure": 0.5,
+    "toxic_drop": 0.8,
+    "toxic_unsure": 0.5
+  },
+  "curated_rows": 4870,
+  "left_out_rows": 2430,
+  "macro_f1": 0.9088,
+  "sha256": {
+    "curated.jsonl": "1e41443e1c63fa6be218ce08e1c4d48113787f515939e92031177380b809b305",
+    "rejected.jsonl": "8337593861b20acac49e419acc823517cebcf16294fe4c9c072daa2fb03c3a58"
+  }
+}

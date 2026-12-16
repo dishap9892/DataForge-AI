@@ -1,0 +1,20 @@
+[
+  {
+    "version": "v1.0.0",
+    "policy": "Strict: keep only records that pass every check",
+    "rows": 4500,
+    "characters": 277128,
+    "accuracy": 0.9078,
+    "macro_f1": 0.9079,
+    "fingerprint": "e6d73d01bec6"
+  },
+  {
+    "version": "v1.1.0",
+    "policy": "Lenient: also keep records held for human review",
+    "rows": 4870,
+    "characters": 294974,
+    "accuracy": 0.9088,
+    "macro_f1": 0.9088,
+    "fingerprint": "1e41443e1c63"
+  }
+]

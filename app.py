@@ -1,4 +1,5 @@
 """DataForge-AI dashboard. It only READS saved results, so it loads fast."""
+import base64
 import json
 from html import escape
 
@@ -12,7 +13,9 @@ from dataforge.dedupe import jaccard, shingles
 from dataforge.pii import redact
 from dataforge.rules import check_rules
 
-st.set_page_config(page_title="DataForge-AI", page_icon="💠", layout="wide")
+LOGO = ROOT / "assets" / "favicon.png"
+st.set_page_config(page_title="DataForge-AI", layout="wide",
+                   page_icon=str(LOGO) if LOGO.exists() else "💠")
 
 INK, SOFT = "#1E1B3A", "#6B6890"
 LILAC, MINT, PEACH, SKY, PINK, LEMON = ("#B8AEFF", "#9EE6CF", "#FFC9A9", "#A9DCFF",
@@ -147,7 +150,17 @@ def badges(reason_text):
 links = [("Overview", "overview"), ("Performance", "performance"), ("Quality checks", "checks"),
          ("Records", "records"), ("Data map", "data-map"), ("Live check", "live"),
          ("Export", "export")]
-st.markdown("<div class='nav'><div class='brand'><div class='mark'>DF</div>DataForge-AI</div>"
+def logo_tag(size):
+    """The logo as an inline image, so it needs no file hosting."""
+    path = ROOT / "assets" / "logo.png"
+    if not path.exists():
+        return "<div class='mark'>DF</div>"
+    data = base64.b64encode(path.read_bytes()).decode()
+    return (f"<img src='data:image/png;base64,{data}' alt='DataForge-AI logo' "
+            f"style='height:{size}px;width:auto;display:block'>")
+
+
+st.markdown("<div class='nav'><div class='brand'>" + logo_tag(46) + "DataForge-AI</div>"
             "<div class='links'>"
             + "".join(f"<a href='#{a}' target='_self'>{n}</a>" for n, a in links)
             + "</div></div>", unsafe_allow_html=True)
@@ -314,6 +327,9 @@ def record(title, row):
             f"<div class='t'>“{escape(row.text)}”</div>"
             f"<div>Label: <b>{escape(row.label)}</b></div>{extra}"
             f"<div>Score <b>{row.score}</b> · Decision <b>{row.verdict}</b></div>"
+            f"<div class='note'>Abusiveness {float(row.toxicity):.2f} · "
+            f"Banking relevance {float(row.relevance):.2f} · "
+            f"Language {escape(str(row.language))}</div>"
             f"<div style='margin-top:.6rem'>{badges(row.reasons)}</div></div>")
 
 
@@ -390,18 +406,32 @@ st.html("<div class='note'>Live checks cover personal data, basic quality and ne
         "Please do not enter real personal data.</div>")
 
 # ---------------------------------------------------------------- export
-section("Export", "export", "Versioned files you can trace and reuse.")
-folder = ROOT / "exports" / "v1.0.0"
+section("Export", "export", "Versioned releases you can trace, compare and reuse.")
+versions = json.loads((RESULTS / "versions.json").read_text())
+st.subheader("Compare versions")
+table(["Version", "Rule", "Records", "Model quality (macro-F1)", "Fingerprint"],
+      [[f"<b>{v['version']}</b>", v["policy"], f"{v['rows']:,}",
+        f"<span class='big'>{v['macro_f1']:.2%}</span>", f"<code>{v['fingerprint']}</code>"]
+       for v in versions])
+if len(versions) > 1:
+    first, last = versions[0], versions[-1]
+    st.html(f"<div class='note'>{last['version']} keeps {last['rows'] - first['rows']:+,} "
+            f"records compared with {first['version']}, and model quality changes by "
+            f"{(last['macro_f1'] - first['macro_f1']) * 100:+.2f} points. The fingerprint "
+            "identifies the exact data file, so a result can always be traced to its version.</div>")
+chosen = st.selectbox("Choose a version to download", [v["version"] for v in versions])
+folder = ROOT / "exports" / chosen
 buttons = st.columns(4)
 for column, (label, name) in zip(buttons, [("⬇ Curated data", "curated.jsonl"),
                                            ("⬇ Removed and held", "rejected.jsonl"),
                                            ("⬇ Manifest", "manifest.json")]):
-    column.download_button(label, (folder / name).read_bytes(), name)
+    column.download_button(label, (folder / name).read_bytes(), f"{chosen}_{name}",
+                           key=f"{chosen}-{name}")
 report_html = ("<meta charset='utf-8'><h1>DataForge-AI report card</h1>"
                + pd.DataFrame(card).to_html())
 buttons[3].download_button("⬇ Report card", report_html, "report_card.html")
-st.html("<div class='note'>The manifest records the version, date, settings and a fingerprint "
-        "of each data file.</div>")
+st.html("<div class='note'>Each manifest records the version, date, rule, settings and a "
+        "fingerprint of every data file.</div>")
 with st.expander("View manifest"):
     st.json(json.loads((folder / "manifest.json").read_text()))
 
