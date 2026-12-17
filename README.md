@@ -6,7 +6,7 @@ Training-Data Curation and Quality Scorer). It cleans a text dataset, scores eve
 removes duplicates, explains every decision and tests whether the curated data trains a
 better model than the raw data.
 
-
+|---|---|
 | Live demo | https://dataforge-ai-nhvtducskjlsb926hvrs3k.streamlit.app/ |
 | 3-minute video | PASTE-YOUR-YOUTUBE-UNLISTED-LINK |
 | Source code | https://github.com/dishap9892/DataForge-AI |
